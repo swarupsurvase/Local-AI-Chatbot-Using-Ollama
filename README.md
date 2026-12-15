@@ -1,106 +1,67 @@
-# Local AI Chatbot Using Ollama
+# Simple Qwen3:4B Ollama Chatbot
 
-A lightweight Python-based chatbot powered by **Ollama** and the **Qwen3:4b** language model. It allows users to interact with an AI assistant directly through the terminal while running the model locally on their computer.
+A beginner-friendly terminal chatbot using the Qwen3:4B model through Ollama.
 
-## Features
+## Files
 
-- Runs AI locally using Ollama.
-- Powered by the Qwen3:4b model.
-- Interactive command-line interface.
-- Supports continuous conversations.
-- Exit using `exit` or `stop`.
+- `chatbot.py` - main chat loop and simple conversation memory
+- `providers.py` - sends requests to Ollama
+- `config.py` - reads settings from `.env`
+- `.env.example` - example settings
+- `requirements.txt` - Python packages
 
-## Tech Stack
+## Run on Windows / VS Code
 
-- **Python** – Application development
-- **Ollama** – Local AI model runtime
-- **Qwen3:4b** – Language model
-- **python-dotenv** – Environment configuration
+1. Install Ollama from https://ollama.com/download/windows
+2. Open a new PowerShell terminal and check:
 
-## Project Structure
+   ```powershell
+   ollama --version
+   ```
 
-```text
-local-ai-chatbot-ollama/
-├── chatbot.py
-├── config.py
-├── providers.py
-├── .env.example
-├── requirements.txt
-├── .gitignore
-└── README.md
-```
+3. Download Qwen3:4B:
 
-## Installation and Setup
+   ```powershell
+   ollama pull qwen3:4b
+   ```
 
-### 1. Clone the Repository
+4. Check the model is installed:
 
-```bash
-git clone https://github.com/your-username/local-ai-chatbot-ollama.git
-cd local-ai-chatbot-ollama
-```
+   ```powershell
+   ollama list
+   ```
 
-### 2. Install Ollama
+5. Open this project folder in VS Code. Create a virtual environment:
 
-Download and install Ollama from the official website:
+   ```powershell
+   py -m venv myenv
+   .\myenv\Scripts\Activate.ps1
+   ```
 
-[https://ollama.com/](https://ollama.com/)
+6. Install Python dependencies:
 
-### 3. Download the Qwen3:4b Model
+   ```powershell
+   python -m pip install -r requirements.txt
+   ```
 
-```bash
-ollama pull qwen3:4b
-```
+7. Create `.env` from the example:
 
-### 4. Configure Environment Variables
+   ```powershell
+   Copy-Item .env.example .env
+   ```
 
-Create a `.env` file in the project directory:
+8. Start the chatbot:
 
-```env
-SYSTEM_PROMPT=You are a helpful AI assistant.
-OLLAMA_BASE_URL=http://localhost:11434
-OLLAMA_MODEL=qwen3:4b
-```
+   ```powershell
+   python chatbot.py
+   ```
 
-### 5. Run the Chatbot
+Type `exit` to quit.
 
-```bash
-python chatbot.py
-```
+## Notes
 
-## Example Output
-
-```text
-================================
-        OLLAMA AI CHATBOT
-================================
-
-Model: qwen3:4b
-
-You: What is Artificial Intelligence?
-
-Assistant: AI is a branch of computer science
-that focuses on creating intelligent systems.
-
-You: exit
-
-Goodbye!
-```
-
-*Example output is for demonstration purposes.*
-
-## Future Improvements
-
-- Streamlit-based web interface.
-- Conversation history using PostgreSQL.
-- Document-based question answering.
-- REST API using Flask or FastAPI.
-
-## Author
-
-**SwarupSurvase**
-
-B.Tech – Computer Science and Engineering (Artificial Intelligence)
-
-## License
-
-This project is licensed under the MIT License. See the `LICENSE` file for details.
+- Ollama must be installed and running.
+- The model is downloaded once; subsequent local runs do not need an internet connection.
+- Conversation history lasts only while this chatbot process is running.
+- If Qwen3:4B is slow on your computer, close other applications. You can try a smaller model, but this project is configured for `qwen3:4b`.
+- No OpenAI API key or OpenAI package is needed.
