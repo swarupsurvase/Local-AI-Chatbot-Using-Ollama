@@ -63,5 +63,13 @@ Type `exit` to quit.
 - Ollama must be installed and running.
 - The model is downloaded once; subsequent local runs do not need an internet connection.
 - Conversation history lasts only while this chatbot process is running.
+
+
+
+
+## Screenshots
+
+### Chatbot Interface
+![Local AI Chatbot](screenshots/chatbot-demo.png)
 - If Qwen3:4B is slow on your computer, close other applications. You can try a smaller model, but this project is configured for `qwen3:4b`.
 - No OpenAI API key or OpenAI package is needed.
